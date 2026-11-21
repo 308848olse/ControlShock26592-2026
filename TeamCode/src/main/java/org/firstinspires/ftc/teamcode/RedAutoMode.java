@@ -1,5 +1,4 @@
 package org.firstinspires.ftc.teamcode;
-//lolaisthebestcaptianeverrrrr
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -40,8 +39,8 @@ public class  RedAutoMode extends LinearOpMode {
         frontRightDrive.setPower(0);
         while (opModeIsActive())
                 frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
-            backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-            backRightDrive.setDirection(DcMotor.Direction.FORWARD);
-            frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+                backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+                backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+                frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         }
     }
