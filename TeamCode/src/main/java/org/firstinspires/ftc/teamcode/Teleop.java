@@ -31,8 +31,8 @@ public class Teleop extends OpMode {
         frontRightDrive = hardwareMap.get(DcMotor.class, "FRmotor");
         intake = hardwareMap.get(DcMotor.class, "Intake");
         Outake = hardwareMap.get(DcMotor.class, "Outake");
-        Servo0 = hardwareMap.get(Servo.class, "Blue Servo");
-        Servo1 = hardwareMap.get(Servo.class, "Yellow Servo");
+        Servo0 = hardwareMap.get(Servo.class, "Servo0");
+        Servo1 = hardwareMap.get(Servo.class, "Servo1");
 
 
         backLeftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -62,29 +62,24 @@ public class Teleop extends OpMode {
         float control_speed = gamepad1.left_trigger;
         float intake_speed = gamepad2.right_trigger;
         float Outake_speed = gamepad2.left_trigger;
-        boolean Servo0_position = gamepad2.a;
-        boolean Servo1_position = gamepad2.b;
 
-        if (Servo0_position) {
-            Servo0.setPosition(1.0); // Move to open/extended position
-        } else {
-            Servo0.setPosition(0.0); // Return to closed/rest position
-        }
-
-        if (Servo1_position) {
+        if (gamepad2.a) {
+            Servo0.setPosition(1.0);
             Servo1.setPosition(1.0);
-        } else {
-            Servo1.setPosition(0.0);
+
+            if (gamepad2.b) {
+                Servo0.setPosition(0.0);
+                Servo1.setPosition(0.0);
+
+                backLeftDrive.setPower(control_speed * (-control_y - control_x + rotation));
+                backRightDrive.setPower(control_speed * (-control_y + control_x - rotation));
+                frontLeftDrive.setPower(control_speed * (control_y - control_x - rotation));
+                frontRightDrive.setPower(control_speed * (control_y + control_x + rotation));
+                intake.setPower(-intake_speed);
+                Outake.setPower(-Outake_speed);
 
 
-            backLeftDrive.setPower(control_speed * (-control_y - control_x + rotation));
-            backRightDrive.setPower(control_speed * (-control_y + control_x - rotation));
-            frontLeftDrive.setPower(control_speed * (control_y - control_x - rotation));
-            frontRightDrive.setPower(control_speed * (control_y + control_x + rotation));
-            intake.setPower(-intake_speed);
-            Outake.setPower(-Outake_speed);
-
-
+            }
         }
     }
 }
