@@ -65,7 +65,7 @@ public class Teleop extends OpMode {
 
         if (gamepad2.a) {
             Servo0.setPosition(1.0);
-            Servo1.setPosition(1.0);
+            Servo1.setPosition(0.65);
         }
 
             if (gamepad2.b) {
@@ -75,8 +75,8 @@ public class Teleop extends OpMode {
 
                 backLeftDrive.setPower(control_speed * (-control_y - control_x + rotation));
                 backRightDrive.setPower(control_speed * (-control_y + control_x - rotation));
-                frontLeftDrive.setPower(control_speed * (-control_y + control_x + rotation));
-                frontRightDrive.setPower(control_speed * (-control_y - control_x - rotation));
+                frontLeftDrive.setPower(control_speed * (control_y - control_x + rotation));
+                frontRightDrive.setPower(control_speed * (control_y + control_x - rotation));
                 intake.setPower(-intake_speed);
                 Outake.setPower(-Outake_speed);
 
