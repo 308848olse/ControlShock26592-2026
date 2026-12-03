@@ -15,9 +15,9 @@ public class Teleop extends OpMode {
     DcMotor frontLeftDrive;
     DcMotor frontRightDrive;
     DcMotor intake;
-    DcMotor Outake;
-    Servo Servo0;
-    Servo Servo1;
+    DcMotor outake;
+    Servo servo0;
+    Servo servo1;
 
 
     // This declares the IMU needed to get the current direction the robot is facing
@@ -30,21 +30,21 @@ public class Teleop extends OpMode {
         frontLeftDrive = hardwareMap.get(DcMotor.class, "FLmotor");
         frontRightDrive = hardwareMap.get(DcMotor.class, "FRmotor");
         intake = hardwareMap.get(DcMotor.class, "Intake");
-        Outake = hardwareMap.get(DcMotor.class, "Outake");
-        Servo0 = hardwareMap.get(Servo.class, "Servo0");
-        Servo1 = hardwareMap.get(Servo.class, "Servo1");
+        outake = hardwareMap.get(DcMotor.class, "Outake");
+        servo0 = hardwareMap.get(Servo.class, "Servo0");
+        servo1 = hardwareMap.get(Servo.class, "Servo1");
 
 
         backLeftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
         frontLeftDrive.setDirection(DcMotorSimple.Direction.REVERSE);
-        Outake.setDirection(DcMotorSimple.Direction.REVERSE);
+        outake.setDirection(DcMotorSimple.Direction.REVERSE);
 
         frontLeftDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         frontRightDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         backLeftDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         backRightDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        Outake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        outake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
     }
 
@@ -61,27 +61,24 @@ public class Teleop extends OpMode {
         float rotation = gamepad1.right_stick_x;
         float control_speed = gamepad1.left_trigger;
         float intake_speed = gamepad2.right_trigger;
-        float Outake_speed = gamepad2.left_trigger;
+        float outake_speed = gamepad2.left_trigger;
 
         backLeftDrive.setPower(control_speed * (-control_y - control_x + rotation));
         backRightDrive.setPower(control_speed * (-control_y + control_x - rotation));
-        frontLeftDrive.setPower(control_speed * (-control_y + control_x + rotation));
-        frontRightDrive.setPower(control_speed * (-control_y - control_x - rotation));
+        frontLeftDrive.setPower(control_speed * (control_y - control_x - rotation));
+        frontRightDrive.setPower(control_speed * (control_y + control_x + rotation));
+
         intake.setPower(-intake_speed);
-        Outake.setPower(-Outake_speed);
+        outake.setPower(-outake_speed);
 
         if (gamepad2.a) {
-            Servo0.setPosition(1.0);
-            Servo1.setPosition(0.65);
+            servo0.setPosition(1);
+            servo1.setPosition(1);
         }
 
-            if (gamepad2.b) {
-                Servo0.setPosition(0.0);
-                Servo1.setPosition(0.0);
-            }
-
-
-
-
-            }
+        if (gamepad2.b) {
+                servo0.setPosition(0);
+                servo1.setPosition(0);
         }
+    }
+}
