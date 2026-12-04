@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.ftccommon.internal.manualcontrol.commands.MotorCommands;
 
-@TeleOp(name = "Robot: Field Relative Mecanum Drive", group = "Robot")
+@TeleOp(name = "TeleOp: Mecanum Drive", group = "Robot")
 public class Teleop extends OpMode {
     DcMotor backLeftDrive;
     DcMotor backRightDrive;
@@ -72,7 +72,7 @@ public class Teleop extends OpMode {
         outake.setPower(-outake_speed);
 
         if (gamepad2.a) {
-            servo0.setPosition(1);
+            servo0.setPosition(0.65);
             servo1.setPosition(1);
         }
 
