@@ -72,8 +72,8 @@ public class Teleop extends OpMode {
         outake.setPower(-outake_speed);
 
         if (gamepad2.a) {
-            servo0.setPosition(0.65);
-            servo1.setPosition(1);
+            servo0.setPosition(1);
+            servo1.setPosition(0.65);
         }
 
         if (gamepad2.b) {
