@@ -34,8 +34,13 @@ public class  RedAutoMode extends LinearOpMode {
         sleep(1000);
         backLeftDrive.setPower(-1);
         backRightDrive.setPower(1);
-        frontLeftDrive.setPower(1);
-        frontRightDrive.setPower(-1);
-        outake.setPower(0);
+        sleep(1000);
+        backLeftDrive.setPower(0);
+        backRightDrive.setPower(0);
+        while (opModeIsActive())
+            frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
     }
 }
