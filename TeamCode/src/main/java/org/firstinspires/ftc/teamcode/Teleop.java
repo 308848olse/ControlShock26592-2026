@@ -73,11 +73,8 @@ public class Teleop extends OpMode {
 
         if (gamepad2.a) {
 
-            servo0.setPosition(0.65);
-            servo1.setPosition(0.1);
-
-            servo0.setPosition(1);
-            servo1.setPosition(0.65);
+            servo0.setPosition(0.8);
+            servo1.setPosition(0.8);
         }
 
         if (gamepad2.b) {
