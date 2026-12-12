@@ -3,6 +3,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -61,7 +62,7 @@ public class Teleop extends OpMode {
         float rotation = gamepad1.right_stick_x;
         float control_speed = gamepad1.left_trigger;
         float intake_speed = gamepad2.right_trigger;
-        float outake_speed = gamepad2.left_trigger;
+        //float outake_speed = gamepad2.left_trigger;
 
         backLeftDrive.setPower(control_speed * (-control_y - control_x + rotation));
         backRightDrive.setPower(control_speed * (-control_y + control_x - rotation));
@@ -69,20 +70,31 @@ public class Teleop extends OpMode {
         frontRightDrive.setPower(control_speed * (control_y + control_x + rotation));
 
         intake.setPower(-intake_speed);
-        outake.setPower(-outake_speed);
+
+        if (gamepad2.right_bumper) {
+
+            intake.setPower(0.4);
+        }
+
+        if (gamepad2.left_bumper) {
+
+            outake.setPower(-0.6);
+        }
+
+        else {
+
+            outake.setPower(0);
+        }
 
         if (gamepad2.a) {
 
-            servo0.setPosition(0.65);
-            servo1.setPosition(0.1);
-
-            servo0.setPosition(1);
-            servo1.setPosition(0.65);
+            servo0.setPosition(0.775);
+            servo1.setPosition(0.775);
         }
 
         if (gamepad2.b) {
-                servo0.setPosition(0);
-                servo1.setPosition(0);
+            servo0.setPosition(0);
+            servo1.setPosition(0);
         }
     }
 }
