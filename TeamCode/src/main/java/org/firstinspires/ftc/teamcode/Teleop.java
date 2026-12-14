@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.ftccommon.internal.manualcontrol.commands.MotorCommands;
 
-@TeleOp(name = "TeleOp: Mecanum Drive", group = "Robot")
+@TeleOp(name = "TeleOp Mode", group = "Robot")
 public class Teleop extends OpMode {
     DcMotor backLeftDrive;
     DcMotor backRightDrive;
