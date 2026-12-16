@@ -78,7 +78,7 @@ public class Teleop extends OpMode {
 
         if (gamepad2.left_bumper) {
 
-            outake.setPower(-0.6);
+            outake.setPower(-0.8);
         }
 
         else {
